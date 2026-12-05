@@ -4,10 +4,12 @@ class RootCauseAnalyzer:
 
         causes = []
 
-        cpu = metrics.get("cpu_usage", 0)
-        memory = metrics.get("memory_usage", 0)
-        disk = metrics.get("disk_usage", 0)
-        response_time = metrics.get("response_time", 0)
+        cpu = metrics.get("cpu_usage_percent", metrics.get("cpu_usage", 0))
+        memory = metrics.get("memory_usage_percent", metrics.get("memory_usage", 0))
+        disk = metrics.get("disk_usage_percent", metrics.get("disk_usage", 0))
+        response_time = metrics.get("response_time_ms", metrics.get("response_time", 0))
+
+
 
         log_text = " ".join(logs).lower()
 

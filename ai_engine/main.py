@@ -1,59 +1,64 @@
+import pandas as pd
+from pathlib import Path
+
 from anomaly import AnomalyDetector
 from log_analyzer import LogAnalyzer
 from root_cause import RootCauseAnalyzer
 from recommendations import RecoveryRecommender
 
 
-def run_sentinel():
+# Load dataset
+csv_path = Path.home() / "Downloads" / "project_sentinel_server_metrics_1000.csv"
+df = pd.read_csv(csv_path)
 
-    print("\n===== PROJECT SENTINEL AI ENGINE =====")
+print("\nPROJECT SENTINEL - AI ANALYSIS")
+print("=" * 50)
 
-    # Sample server metrics
-    metrics = {
-        "cpu_usage": 95,
-        "memory_usage": 90,
-        "disk_usage": 45,
-        "response_time": 1500
-    }
+# 1. Anomaly Detection
+detector = AnomalyDetector()
+anomalies = detector.detect_anomalies(
+    df["cpu_usage_percent"].tolist()
+)
 
-    logs = [
-        "ERROR: Database connection failed",
-        "WARNING: High memory usage",
-        "ERROR: Server response delayed"
-    ]
+print("\n1. ANOMALY DETECTION")
+print("Anomalies detected:", sum(x["anomaly"] for x in anomalies))
 
-    # 1. Anomaly Detection
-    detector = AnomalyDetector()
-    cpu_results = detector.detect_anomalies([20, 25, 22, 30, 95, 98])
+# 2. Log Analysis
+log_analyzer = LogAnalyzer()
+logs = (
+    df["incident_type"].fillna("").astype(str)
+    + " "
+    + df["service_status"].fillna("").astype(str)
+).tolist()
 
-    print("\n1. ANOMALY DETECTION")
-    for result in cpu_results:
-        print(result)
+log_results = log_analyzer.analyze_logs(logs)
 
-    # 2. Log Analysis
-    log_analyzer = LogAnalyzer()
-    log_results = log_analyzer.analyze_logs(logs)
+print("\n2. LOG ANALYSIS")
+for result in log_results[:5]:
+    print(result)
 
-    print("\n2. LOG ANALYSIS")
-    for result in log_results:
-        print(result)
+# 3. Root Cause Analysis
+root_analyzer = RootCauseAnalyzer()
 
-    # 3. Root Cause Analysis
-    root_analyzer = RootCauseAnalyzer()
-    causes = root_analyzer.analyze(metrics, logs)
+metrics = {
+    "cpu_usage": df["cpu_usage_percent"].mean(),
+    "memory_usage": df["memory_usage_percent"].mean(),
+    "disk_usage": df["disk_usage_percent"].mean(),
+    "response_time": df["response_time_ms"].mean()
+}
 
-    print("\n3. ROOT CAUSE ANALYSIS")
-    for cause in causes:
-        print(cause)
+causes = root_analyzer.analyze(metrics, logs)
 
-    # 4. Recovery Recommendations
-    recommender = RecoveryRecommender()
-    recommendations = recommender.recommend(causes)
+print("\n3. ROOT CAUSE ANALYSIS")
+for cause in causes:
+    print(cause)
 
-    print("\n4. RECOVERY RECOMMENDATIONS")
-    for recommendation in recommendations:
-        print(recommendation)
+# 4. Recovery Recommendations
+recommender = RecoveryRecommender()
+recommendations = recommender.recommend(causes)
 
+print("\n4. RECOVERY RECOMMENDATIONS")
+for recommendation in recommendations:
+    print(recommendation)
 
-if __name__ == "__main__":
-    run_sentinel()
+print("\nAI ANALYSIS COMPLETED!")

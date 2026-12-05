@@ -1,33 +1,32 @@
 class RecoveryRecommender:
 
     def recommend(self, causes):
-
         recommendations = []
 
         for item in causes:
-            cause = item["cause"].lower()
+            cause = item.get("cause", "").lower()
 
             if "cpu" in cause:
-                action = "Investigate high CPU processes and consider scaling the service."
+                action = "Investigate high CPU processes and consider scaling resources."
 
             elif "memory" in cause:
-                action = "Identify memory-intensive processes and investigate possible memory leaks."
+                action = "Identify memory-heavy processes and check for memory leaks."
 
             elif "disk" in cause:
-                action = "Check disk usage and remove unnecessary temporary files."
+                action = "Clean unnecessary files and increase available disk capacity."
 
             elif "latency" in cause:
-                action = "Check application performance, database queries and network delays."
+                action = "Check slow API requests and database query performance."
 
             elif "database" in cause:
-                action = "Check database connectivity, credentials and database service health."
+                action = "Check database connectivity and verify database service health."
 
             else:
-                action = "Investigate the incident and inspect system logs."
+                action = "Investigate system logs and monitor service health."
 
             recommendations.append({
-                "issue": item["cause"],
-                "severity": item["severity"],
+                "cause": item.get("cause"),
+                "severity": item.get("severity"),
                 "recommended_action": action,
                 "requires_approval": True
             })
@@ -36,17 +35,12 @@ class RecoveryRecommender:
 
 
 if __name__ == "__main__":
+    recommender = RecoveryRecommender()
 
     sample_causes = [
         {"cause": "High CPU usage", "severity": "HIGH"},
-        {"cause": "Database connection failure", "severity": "CRITICAL"},
-        {"cause": "High application latency", "severity": "MEDIUM"}
+        {"cause": "Database connection failure", "severity": "CRITICAL"}
     ]
 
-    recommender = RecoveryRecommender()
-
-    results = recommender.recommend(sample_causes)
-
-    for result in results:
+    for result in recommender.recommend(sample_causes):
         print(result)
-        
