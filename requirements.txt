@@ -1,0 +1,7 @@
+
+Flask
+psutil
+scikit-learn
+numpy
+google-genai
+gunicorn

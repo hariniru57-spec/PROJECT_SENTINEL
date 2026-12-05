@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Sentinel</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>◈ SENTINEL</h2>
+        <p>OPERATIONS CENTER</p>
+
+        <a class="active" href="#">▦ Overview</a>
+        <a href="#incidents">◉ Incidents</a>
+        <a href="#activity">≡ Activity Log</a>
+        <a href="#recovery-card">♻ Recovery Center</a>
+
+        <div class="side-status">● Monitoring Active</div>
+    </div>
+
+    <main>
+
+        <!-- HEADER -->
+        <header>
+            <div>
+                <small>INFRASTRUCTURE INTELLIGENCE</small>
+                <h1>System Overview</h1>
+                <p>Monitor health and keep your services resilient.</p>
+            </div>
+
+            <span class="live">● LIVE MONITORING</span>
+        </header>
+
+
+        <!-- SYSTEM STATUS -->
+        <section class="status" id="status">
+            <h3 id="overall">✓ All Systems Operational</h3>
+            <p id="message">Your machine is being monitored in real time.</p>
+        </section>
+
+
+        <!-- RESOURCE UTILIZATION -->
+        <h2>Resource Utilization</h2>
+
+        <section class="metrics">
+
+            <div class="card">
+                <small>CPU USAGE</small>
+                <h1><span id="cpu">--</span>%</h1>
+
+                <div class="meter">
+                    <div id="cpu-bar"></div>
+                </div>
+
+                <p>Processor utilization</p>
+            </div>
+
+
+            <div class="card">
+                <small>MEMORY USAGE</small>
+                <h1><span id="ram">--</span>%</h1>
+
+                <div class="meter">
+                    <div id="ram-bar"></div>
+                </div>
+
+                <p>Physical memory utilized</p>
+            </div>
+
+
+            <div class="card">
+                <small>MONITOR STATUS</small>
+                <h1 class="active-text">ACTIVE</h1>
+                <p>Polling every 2 seconds</p>
+            </div>
+
+        </section>
+
+
+        <!-- ADAPTIVE AI -->
+        <h2>Adaptive Intelligence</h2>
+
+        <section class="card" id="adaptive-ai-card">
+
+            <small>ADAPTIVE AI MONITOR</small>
+
+            <h2 id="ai-status">Learning</h2>
+
+            <p id="ai-message">
+                AI is learning normal system behaviour
+            </p>
+
+            <p>Powered by Isolation Forest</p>
+
+        </section>
+
+
+        <!-- GEMINI AI -->
+        <h2>Generative AI Intelligence</h2>
+
+        <section class="card" id="gemini-card">
+
+            <small>GEMINI AI ROOT CAUSE ANALYSIS</small>
+
+            <p id="gemini-analysis">
+                Click below to analyze current system performance.
+            </p>
+
+            <button id="analyze-btn" onclick="analyzeWithGemini()">
+                Analyze with Gemini AI
+            </button>
+
+        </section>
+
+<!-- AUTONOMOUS RECOVERY CENTER -->
+<h2>Autonomous Recovery Center</h2>
+
+<section class="card" id="recovery-card">
+
+    <small>HUMAN APPROVAL REQUIRED</small>
+
+    <h3 id="recovery-status">Waiting for approval</h3>
+
+    <p id="recovery-message">
+        AI recovery suggestions will appear here.
+    </p>
+
+    <button id="approve-btn" onclick="approveRecovery()" disabled>
+        Approve Recovery
+    </button>
+
+    <button id="reject-btn" onclick="rejectRecovery()" disabled>
+        Reject
+    </button>
+
+</section>
+
+        <!-- INCIDENTS AND ACTIVITY -->
+
+
+
+        <section class="bottom">
+
+            <div class="card" id="incidents">
+
+                <h2>Incident Detection</h2>
+
+                <div id="incident-list">
+                    No active incidents.
+                </div>
+
+            </div>
+
+
+            <div class="card" id="activity">
+
+                <h2>Activity Timeline</h2>
+
+                <div id="timeline">
+                    Monitoring initialized.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            PROJECT SENTINEL · TRIVORA 2026
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
